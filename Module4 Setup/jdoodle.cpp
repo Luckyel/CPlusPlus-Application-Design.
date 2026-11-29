@@ -1,28 +1,39 @@
 #include <iostream>
+#include <fstream>
+#include <string>
 using namespace std;
 
-struct Indianfood {
-    string name;
-    int prepTime;
-};
-
 int main() {
-    
-    Indianfood foods[5] = {
-        {"Balu shahi", 45}, 
-        {"Boondi", 80}, 
-        {"Gajar ka halwa", 15}, 
-        {"Ghevar", 15}, 
-        {"Gulab jamun", 15}
-    };
+    string names[9];
+    int prepTimes[9];
+    int cookTimes[9];
+    int count = 0;
 
-    int *prepTimPtr = &foods[0].prepTime;
-
-    for (int i = 0; i < 5; i++) {
-        cout << foods[i].name << ": " << foods[i].prepTime << endl;
+    ifstream file("foods.txt");
+    if (!file) {
+        cout << "Could not open foods.txt" << endl;
+        return 1;
     }
 
-    cout << "First prep_time through pointer:  " << *prepTimPtr << endl;  // Fixed the typo here
+    while (count < 9 && getline(file, names[count], ',')) {
+        file >> prepTimes[count];
+        file.ignore();
+        file >> cookTimes[count];
+        file.ignore();
+        count++;
+    }
+    file.close();
+
+    cout << "Read " << count << " foods from file." << endl;
+
+    int *prepPtr = &prepTimes[0];
+
+    for (int i = 0; i < count; i++) {
+        cout << names[i] << ":  Prep " << prepTimes[i]
+             << ",  Cook " << cookTimes[i] << endl;
+    }
+
+    cout << "First prep time through pointer:  " << *prepPtr << endl;
     return 0;
 }
 
