@@ -1,1 +1,9 @@
-
+Balu shahi,45,25
+Boondi,80,30
+Gajar ka halwa,15,60
+Ghevar,15,30
+Gulab jamun,15,40
+Imarti,10,50
+Jalebi,10,50
+Kaju katli,10,20
+Kalakand,20,30
